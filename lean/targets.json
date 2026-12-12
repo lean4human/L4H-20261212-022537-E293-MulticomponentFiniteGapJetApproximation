@@ -24,6 +24,30 @@
           "value": "检验每个一次参数多项式的多分量 BKM 流是否具有由有限间隙约化实现的满维初始 jet 族。"
         }
       },
+      "review": {
+        "boundary_cases": "The target includes zero-order jets and two-component systems. It includes the finite flow at a root of the parameter polynomial, the finite flows away from that root, and the flow at infinity. Reduction dimension one is admitted for finite flow parameters.",
+        "correspondence": {
+          "conclusion": "At every finite order, a nonempty real Euclidean-open set and, over the complex field, a Zariski-open dense set consist of realizable initial spatial jets.",
+          "correspondence": "The finite function indices encode derivative orders and components. The spatial Hamilton equations and reconstruction define the time-zero profile, from which the theorem supplies the local time extension.",
+          "definitions": "The target uses the single-block companion family of Remark Two dot One and the local finite-gap construction of Theorem Two dot Two. The equations for the companion matrix and inverse metric are on page eighteen.",
+          "hypotheses": "Each real or complex system has at least two components and a degree-one parameter polynomial. The reduction satisfies the finite-flow domain and scale conditions, or the dimension bound for the flow at infinity.",
+          "reviewer": "site-review-DynoIuH-JMD9NZJ-eKxUk2vCzYUMJ5PXbB1NcwdiIWA",
+          "scope": "The frozen proposition is the degree-one multicomponent extension at the genericity level stated for the prior one-component result. The source separately asks about realizing arbitrary prescribed jets and eliminating admissibility restrictions.",
+          "source_statement": "Problem Forty Two on page forty-six explicitly asks whether the degree-one approximation results recalled on page forty-five extend to multicomponent systems."
+        },
+        "dependencies": "The local time extension is supplied by the commuting Hamiltonian flows and the reconstruction of Theorem Two dot Two. The prior one-component results explain the question and supply its genericity benchmark.",
+        "domains": "The real and complex branches use the same companion coefficient formulas over their respective fields. The complex branch uses the holomorphic family, with both polynomial coefficients and finite flow parameters in the complex field.",
+        "evidence": {
+          "audit_sha256": "4dca07c41e1485bf243c4cb912bde2c71d3cda8565827cd0d5ed8db234b9988d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "2d9d1a35088566499aa7a83332323915eb1db2dccc0e0e45381baa72fea37574"
+        },
+        "nonvacuity": "The center lies in every ball of positive radius. A nonzero polynomial over the infinite field of complex numbers has a nonempty dense principal open locus in affine jet space.",
+        "preparer": "site-publication-a9b393a93f7a9513de29f61819fb5eb00e1a0a62",
+        "reviewer": "site-review-DynoIuH-JMD9NZJ-eKxUk2vCzYUMJ5PXbB1NcwdiIWA",
+        "source_sha256": "65fa3c6bd6ac5582e956e9488e4ea3539f50c0b9465230f66454fddeb04afaf8",
+        "target_digest": "e298989c9811eb6d554b19804bdc22fc414b5c472bec355e9e0e0c57a7824299"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "a9b393a93f7a9513de29f61819fb5eb00e1a0a62",
         "sha256": "65fa3c6bd6ac5582e956e9488e4ea3539f50c0b9465230f66454fddeb04afaf8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "e298989c9811eb6d554b19804bdc22fc414b5c472bec355e9e0e0c57a7824299"
     }
   }
