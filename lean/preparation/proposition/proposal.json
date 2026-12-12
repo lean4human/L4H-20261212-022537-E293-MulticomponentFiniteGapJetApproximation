@@ -1,0 +1,125 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Does the jet-approximation result of Quaschner and Steneker for one-component BKM systems with a degree-one parameter polynomial extend to multicomponent systems?\n\nFor every number of components $n\\ge 2$, every parameter polynomial $m(\\mu)=a\\mu+b$ with $a\\ne 0$, every flow parameter $\\lambda\\in\\mathbb{K}\\cup\\{\\infty\\}$, and every order $k\\ge 0$, consider the initial spatial jets",
+      "id": "system-and-order",
+      "lean_fragment": "  (∀ n : ℕ, 2 ≤ n → ∀ (a b : ℝ), a ≠ 0 → ∀ (flow : Option ℝ) (k : ℕ),\n    ∃ (center : Fin (k + 1) → Fin n → ℝ) (radius : ℝ), 0 < radius ∧\n      ∀ jet : Fin (k + 1) → Fin n → ℝ, ‖jet - center‖ < radius →\n        realizes ℝ (fun z => 0 < z) n k a b flow jet) ∧\n  (∀ n : ℕ, 2 ≤ n → ∀ (a b : ℂ), a ≠ 0 → ∀ (flow : Option ℂ) (k : ℕ),\n    ∃ condition : MvPolynomial (Fin (k + 1) × Fin n) ℂ, condition ≠ 0 ∧\n      ∀ jet : Fin (k + 1) → Fin n → ℂ,\n        MvPolynomial.eval (fun i => jet i.1 i.2) condition ≠ 0 →\n          realizes ℂ (fun _ => True) n k a b flow jet)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$j=\\bigl(\\partial_x^\\ell u^i(0,0)\\bigr)_{0\\le \\ell\\le k,\\ 1\\le i\\le n}\\in\\mathbb{K}^{(k+1)n}.$$",
+      "id": "initial-spatial-jets",
+      "lean_fragment": "        (∀ (j : Fin (k + 1)) (i : Fin n),\n          iteratedDeriv j.val (fun x => u x i) 0 = jet j i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $\\mathbb{K}=\\mathbb{R}$, is there a nonempty Euclidean-open set of such jets each realized by a finite-gap solution of the chosen BKM flow? For $\\mathbb{K}=\\mathbb{C}$, is there a Zariski-open dense set with that property? The open set may depend on the system, the flow parameter and the order. The number of gaps and the reduction data may depend on the prescribed jet.",
+      "id": "open-loci",
+      "lean_fragment": "  (∀ n : ℕ, 2 ≤ n → ∀ (a b : ℝ), a ≠ 0 → ∀ (flow : Option ℝ) (k : ℕ),\n    ∃ (center : Fin (k + 1) → Fin n → ℝ) (radius : ℝ), 0 < radius ∧\n      ∀ jet : Fin (k + 1) → Fin n → ℝ, ‖jet - center‖ < radius →\n        realizes ℝ (fun z => 0 < z) n k a b flow jet) ∧\n  (∀ n : ℕ, 2 ≤ n → ∀ (a b : ℂ), a ≠ 0 → ∀ (flow : Option ℂ) (k : ℕ),\n    ∃ condition : MvPolynomial (Fin (k + 1) × Fin n) ℂ, condition ≠ 0 ∧\n      ∀ jet : Fin (k + 1) → Fin n → ℂ,\n        MvPolynomial.eval (fun i => jet i.1 i.2) condition ≠ 0 →\n          realizes ℂ (fun _ => True) n k a b flow jet)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Use the single-block BKM family of the paper, in first companion coordinates. Write $\\sigma(\\mu,u)=\\mu^n-u^1\\mu^{n-1}-\\cdots-u^n$. At a finite flow parameter require $\\sigma(\\lambda,u)\\ne 0$ on the local profile. For real data with $m(\\lambda)=0$, also require $\\sigma(\\lambda,u)>0$ as dictated by the constraint in the flow equation.",
+      "id": "pde-domain",
+      "lean_fragment": "    let m : Polynomial K := Polynomial.C a * Polynomial.X + Polynomial.C b\n    let sigma (u : Fin n → K) : Polynomial K :=\n      Polynomial.X ^ n - Finset.univ.sum (fun i : Fin n =>\n        Polynomial.C (u i) * Polynomial.X ^ (n - 1 - i.val))\n    let inSystemDomain (u : Fin n → K) : Prop :=\n      match flow with\n      | none => True\n      | some s => (sigma u).eval s ≠ 0 ∧ (m.eval s = 0 → positive ((sigma u).eval s))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Choose $N\\ge 1$ and a monic $c(\\mu)$ of degree $2N+n$. The construction at infinity uses $N\\ge 2$. For finite $\\lambda$, require $c(\\lambda)>0$ in the real case and $c(\\lambda)\\ne 0$ in the complex case.",
+      "id": "reduction-size-and-scale",
+      "lean_fragment": "      c.Monic ∧ c.natDegree = 2 * N + n ∧\n      (match flow with\n        | none => 2 ≤ N\n        | some s => ∃ scale : K, scale ≠ 0 ∧ positive scale ∧ scale ^ 2 = c.eval s) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the reduction let $W(\\mu)=\\mu^N+w_1\\mu^{N-1}+\\cdots+w_N$ and let $M$ be its first companion matrix. Use the phase domain where $m(M)$ is invertible. The coefficients $U_i$ are specified by $c(M)m(M)^{-1}=\\sum_{i=0}^{N-1}U_i M^{N-1-i}$.",
+      "id": "companion-potential-and-metric",
+      "lean_fragment": "    ∃ (d : ℕ) (c : Polynomial K),\n      let N := d + 1\n      let companion (w : Fin N → K) : Matrix (Fin N) (Fin N) K :=\n        fun i j => if j.val = 0 then -w i else if j.val = i.val + 1 then 1 else 0\n      let monicFromW (w : Fin N → K) : Polynomial K :=\n        Polynomial.X ^ N + Finset.univ.sum (fun i : Fin N =>\n          Polynomial.C (w i) * Polynomial.X ^ (d - i.val))\n      let mMatrix (w : Fin N → K) : Matrix (Fin N) (Fin N) K :=\n        a • companion w + b • (1 : Matrix (Fin N) (Fin N) K)\n      let evaluateAtCompanion (w : Fin N → K) : Matrix (Fin N) (Fin N) K :=\n        (Finset.range (2 * N + n + 1)).sum (fun j =>\n          c.coeff j • (companion w) ^ j)\n      let potential (w : Fin N → K) (i : Fin N) : K :=\n        ((Matrix.det (mMatrix w))⁻¹ •\n          (evaluateAtCompanion w * Matrix.adjugate (mMatrix w))) i (Fin.last d)\n      let metric (w : Fin N → K) (i j : Fin N) : K :=\n        if i.val + j.val + 1 < N then 0\n        else if i.val + j.val + 1 = N then 1\n        else if h : i.val + j.val - N < N then w ⟨i.val + j.val - N, h⟩ else 0\n      let kinetic (w p v : Fin N → K) : K :=\n        (1 / 2 : K) * Finset.univ.sum (fun i : Fin N =>\n          Finset.univ.sum (fun j : Fin N => metric w i j * p i * v j))\n      let hamiltonian (w p : Fin N → K) : K := kinetic w p p + potential w 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "starting at a point with $F_\\mu=0$ for every $\\mu$. The integral here is $F_\\mu=\\tfrac12 g^{-1}(M_\\mu^\\ast p,p)-\\sum_{i=0}^{N-1}U_i\\mu^{N-1-i}$, with $M_\\mu=-\\operatorname{adj}(\\mu I-M)$ and $M_\\mu^\\ast$ its transpose.",
+      "id": "zero-level-integrals",
+      "lean_fragment": "      let integral (s : K) (w p : Fin N → K) : K :=\n        let adjoint := (-(Matrix.adjugate\n          (s • (1 : Matrix (Fin N) (Fin N) K) - companion w))).transpose\n        kinetic w (adjoint.mulVec p) p -\n          Finset.univ.sum (fun i : Fin N => potential w i * s ^ (d - i.val))\n      c.Monic ∧ c.natDegree = 2 * N + n ∧\n      (match flow with\n        | none => 2 ≤ N\n        | some s => ∃ scale : K, scale ≠ 0 ∧ positive scale ∧ scale ^ 2 = c.eval s) ∧\n      ∃ (radius : ℝ) (w p : K → Fin N → K) (u : K → Fin n → K),\n        0 < radius ∧\n        AnalyticOnNhd K w {x | ‖x‖ < radius} ∧\n        AnalyticOnNhd K p {x | ‖x‖ < radius} ∧\n        AnalyticOnNhd K u {x | ‖x‖ < radius} ∧\n        (∀ s : K, integral s (w 0) (p 0) = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The spatial phase curve solves Hamilton's equations for $H=\\tfrac12 g^{-1}(p,p)+U_0$ with the companion-coordinate metric of the paper,",
+      "id": "spatial-hamilton-equations",
+      "lean_fragment": "      ∃ (radius : ℝ) (w p : K → Fin N → K) (u : K → Fin n → K),\n        0 < radius ∧\n        AnalyticOnNhd K w {x | ‖x‖ < radius} ∧\n        AnalyticOnNhd K p {x | ‖x‖ < radius} ∧\n        AnalyticOnNhd K u {x | ‖x‖ < radius} ∧\n        (∀ s : K, integral s (w 0) (p 0) = 0) ∧\n        (∀ x : K, ‖x‖ < radius →\n          inSystemDomain (u x) ∧ Matrix.det (mMatrix (w x)) ≠ 0 ∧\n          (∃ quotient : Polynomial K, quotient.natDegree ≤ 2 * N - 1 ∧\n            sigma (u x) * monicFromW (w x) ^ 2 - m * quotient = c) ∧\n          ∀ i : Fin N,\n            HasDerivAt (fun y => w y i)\n              (deriv (fun h : K => hamiltonian (w x)\n                (fun j => p x j + if j = i then h else 0)) 0) x ∧\n            HasDerivAt (fun y => p y i)\n              (-(deriv (fun h : K => hamiltonian\n                (fun j => w x j + if j = i then h else 0) (p x)) 0)) x) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\\sigma(\\mu,u)W(\\mu)^2-m(\\mu)Q(\\mu)=c(\\mu),\\qquad \\deg Q\\le 2N-1.$$\nThe spatial profile is taken at time zero. The theorem extends the spatial Hamiltonian curve to the local solution using the commuting time flow. A nonempty Euclidean ball and the nonvanishing locus of a nonzero polynomial in the complex jet coordinates express the two open-set requirements in the Lean target.",
+      "id": "reconstruction",
+      "lean_fragment": "        (∀ x : K, ‖x‖ < radius →\n          inSystemDomain (u x) ∧ Matrix.det (mMatrix (w x)) ≠ 0 ∧\n          (∃ quotient : Polynomial K, quotient.natDegree ≤ 2 * N - 1 ∧\n            sigma (u x) * monicFromW (w x) ^ 2 - m * quotient = c) ∧\n          ∀ i : Fin N,\n            HasDerivAt (fun y => w y i)\n              (deriv (fun h : K => hamiltonian (w x)\n                (fun j => p x j + if j = i then h else 0)) 0) x ∧\n            HasDerivAt (fun y => p y i)\n              (-(deriv (fun h : K => hamiltonian\n                (fun j => w x j + if j = i then h else 0) (p x)) 0)) x) ∧\n        (∀ (j : Fin (k + 1)) (i : Fin n),\n          iteratedDeriv j.val (fun x => u x i) 0 = jet j i)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-a9b393a93f7a9513de29f61819fb5eb00e1a0a62",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement specifies the local Hamiltonian reduction, the reconstruction of the initial profile, and matching of spatial derivatives at every finite order. It expresses the two genericity requirements as a real open ball and the nonvanishing set of a complex polynomial.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev posed the multicomponent extension in Problem Forty Two and gave the reduction construction. Manuel Quaschner and Wijnand Steneker established finite jet realization for constant parameter polynomials and the open set results for the one component case with a linear parameter polynomial.",
+      "motivation": "The known one component result gives a family of realizable initial derivatives for a linear parameter polynomial. The question is whether finite dimensional reductions still give such a family when several field components evolve together.",
+      "statement": "Does the jet-approximation result of Quaschner and Steneker for one-component BKM systems with a degree-one parameter polynomial extend to multicomponent systems?\n\nFor every number of components $n\\ge 2$, every parameter polynomial $m(\\mu)=a\\mu+b$ with $a\\ne 0$, every flow parameter $\\lambda\\in\\mathbb{K}\\cup\\{\\infty\\}$, and every order $k\\ge 0$, consider the initial spatial jets\n$$j=\\bigl(\\partial_x^\\ell u^i(0,0)\\bigr)_{0\\le \\ell\\le k,\\ 1\\le i\\le n}\\in\\mathbb{K}^{(k+1)n}.$$\nFor $\\mathbb{K}=\\mathbb{R}$, is there a nonempty Euclidean-open set of such jets each realized by a finite-gap solution of the chosen BKM flow? For $\\mathbb{K}=\\mathbb{C}$, is there a Zariski-open dense set with that property? The open set may depend on the system, the flow parameter and the order. The number of gaps and the reduction data may depend on the prescribed jet.",
+      "title": "Finite-gap jet approximation for multicomponent BKM systems with a linear parameter polynomial"
+    },
+    "zh": {
+      "contribution": "形式化明确了局部哈密顿约化、初始剖面的重建及各有限阶空间导数的匹配。实数情形用非空欧氏开球表达，复数情形用非零多项式的非零点集表达。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 和 Vladimir S. Matveev 在第四十二题提出这一多分量推广，并给出所用的有限维约化构造。Manuel Quaschner 和 Wijnand Steneker 给出常数参数多项式的有限阶初始导数数据实现结果，以及一次参数多项式单分量情形的开集结果。",
+      "motivation": "一次参数多项式的单分量结果给出了一族能够由有限间隙解实现的初始导数数据。多个场分量共同演化时，有限维约化能否仍给出这样一族初始数据，是原文提出的延伸问题。",
+      "statement": "Quaschner 和 Steneker 对参数多项式为一次的单分量 BKM 系统得到的 jet 逼近结果，能否推广到多分量系统？\n\n对任意分量数 $n\\ge 2$、任意满足 $a\\ne 0$ 的参数多项式 $m(\\mu)=a\\mu+b$、任意流参数 $\\lambda\\in\\mathbb{K}\\cup\\{\\infty\\}$ 和任意阶数 $k\\ge 0$，考虑空间初始 jet\n$$j=\\bigl(\\partial_x^\\ell u^i(0,0)\\bigr)_{0\\le \\ell\\le k,\\ 1\\le i\\le n}\\in\\mathbb{K}^{(k+1)n}.$$\n当 $\\mathbb{K}=\\mathbb{R}$ 时，是否存在一个非空欧氏开集，使其中每个 jet 都能由所选 BKM 流的有限间隙解实现？当 $\\mathbb{K}=\\mathbb{C}$ 时，是否存在一个具有该性质的 Zariski 开稠密集？开集可依赖系统、流参数和阶数。间隙数及约化数据可依赖给定的 jet。",
+      "title": "参数多项式为一次的多分量 BKM 系统的有限间隙 jet 逼近"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-022537-E293-MulticomponentFiniteGapJetApproximation",
+  "review_scope": {
+    "boundary_cases": "The target includes zero-order jets and two-component systems. It includes the finite flow at a root of the parameter polynomial, the finite flows away from that root, and the flow at infinity. Reduction dimension one is admitted for finite flow parameters.",
+    "correspondence": {
+      "conclusion": "At every finite order, a nonempty real Euclidean-open set and, over the complex field, a Zariski-open dense set consist of realizable initial spatial jets.",
+      "correspondence": "The finite function indices encode derivative orders and components. The spatial Hamilton equations and reconstruction define the time-zero profile, from which the theorem supplies the local time extension.",
+      "definitions": "The target uses the single-block companion family of Remark Two dot One and the local finite-gap construction of Theorem Two dot Two. The equations for the companion matrix and inverse metric are on page eighteen.",
+      "hypotheses": "Each real or complex system has at least two components and a degree-one parameter polynomial. The reduction satisfies the finite-flow domain and scale conditions, or the dimension bound for the flow at infinity.",
+      "reviewer": "site-review-DynoIuH-JMD9NZJ-eKxUk2vCzYUMJ5PXbB1NcwdiIWA",
+      "scope": "The frozen proposition is the degree-one multicomponent extension at the genericity level stated for the prior one-component result. The source separately asks about realizing arbitrary prescribed jets and eliminating admissibility restrictions.",
+      "source_statement": "Problem Forty Two on page forty-six explicitly asks whether the degree-one approximation results recalled on page forty-five extend to multicomponent systems."
+    },
+    "dependencies": "The local time extension is supplied by the commuting Hamiltonian flows and the reconstruction of Theorem Two dot Two. The prior one-component results explain the question and supply its genericity benchmark.",
+    "domains": "The real and complex branches use the same companion coefficient formulas over their respective fields. The complex branch uses the holomorphic family, with both polynomial coefficients and finite flow parameters in the complex field.",
+    "nonvacuity": "The center lies in every ball of positive radius. A nonzero polynomial over the infinite field of complex numbers has a nonempty dense principal open locus in affine jet space.",
+    "preparer": "site-publication-a9b393a93f7a9513de29f61819fb5eb00e1a0a62",
+    "reviewer": "site-review-DynoIuH-JMD9NZJ-eKxUk2vCzYUMJ5PXbB1NcwdiIWA",
+    "source_sha256": "65fa3c6bd6ac5582e956e9488e4ea3539f50c0b9465230f66454fddeb04afaf8",
+    "target_digest": "e298989c9811eb6d554b19804bdc22fc414b5c472bec355e9e0e0c57a7824299"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section Six, page forty-six, Problem Forty-Two, the question about extending the degree-one result to multicomponent systems.",
+    "path": "README.md",
+    "prior_credit": "Bolsinov, Konyaev and Matveev posed the multicomponent extension and supplied the finite-gap construction with the original reduction paper. The preceding page credits Manuel Quaschner and Wijnand Steneker with finite-jet realization for constant parameter polynomials and with the real open-set and complex Zariski-open results in the one-component degree-one case.",
+    "revision": "a9b393a93f7a9513de29f61819fb5eb00e1a0a62",
+    "sha256": "65fa3c6bd6ac5582e956e9488e4ea3539f50c0b9465230f66454fddeb04afaf8"
+  },
+  "source_digest": "65fa3c6bd6ac5582e956e9488e4ea3539f50c0b9465230f66454fddeb04afaf8",
+  "sources": {
+    "README.md": {
+      "sha256": "65fa3c6bd6ac5582e956e9488e4ea3539f50c0b9465230f66454fddeb04afaf8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let realizes (K : Type) [RCLike K] (positive : K → Prop) (n k : ℕ)\n      (a b : K) (flow : Option K) (jet : Fin (k + 1) → Fin n → K) : Prop :=\n    let m : Polynomial K := Polynomial.C a * Polynomial.X + Polynomial.C b\n    let sigma (u : Fin n → K) : Polynomial K :=\n      Polynomial.X ^ n - Finset.univ.sum (fun i : Fin n =>\n        Polynomial.C (u i) * Polynomial.X ^ (n - 1 - i.val))\n    let inSystemDomain (u : Fin n → K) : Prop :=\n      match flow with\n      | none => True\n      | some s => (sigma u).eval s ≠ 0 ∧ (m.eval s = 0 → positive ((sigma u).eval s))\n    ∃ (d : ℕ) (c : Polynomial K),\n      let N := d + 1\n      let companion (w : Fin N → K) : Matrix (Fin N) (Fin N) K :=\n        fun i j => if j.val = 0 then -w i else if j.val = i.val + 1 then 1 else 0\n      let monicFromW (w : Fin N → K) : Polynomial K :=\n        Polynomial.X ^ N + Finset.univ.sum (fun i : Fin N =>\n          Polynomial.C (w i) * Polynomial.X ^ (d - i.val))\n      let mMatrix (w : Fin N → K) : Matrix (Fin N) (Fin N) K :=\n        a • companion w + b • (1 : Matrix (Fin N) (Fin N) K)\n      let evaluateAtCompanion (w : Fin N → K) : Matrix (Fin N) (Fin N) K :=\n        (Finset.range (2 * N + n + 1)).sum (fun j =>\n          c.coeff j • (companion w) ^ j)\n      let potential (w : Fin N → K) (i : Fin N) : K :=\n        ((Matrix.det (mMatrix w))⁻¹ •\n          (evaluateAtCompanion w * Matrix.adjugate (mMatrix w))) i (Fin.last d)\n      let metric (w : Fin N → K) (i j : Fin N) : K :=\n        if i.val + j.val + 1 < N then 0\n        else if i.val + j.val + 1 = N then 1\n        else if h : i.val + j.val - N < N then w ⟨i.val + j.val - N, h⟩ else 0\n      let kinetic (w p v : Fin N → K) : K :=\n        (1 / 2 : K) * Finset.univ.sum (fun i : Fin N =>\n          Finset.univ.sum (fun j : Fin N => metric w i j * p i * v j))\n      let hamiltonian (w p : Fin N → K) : K := kinetic w p p + potential w 0\n      let integral (s : K) (w p : Fin N → K) : K :=\n        let adjoint := (-(Matrix.adjugate\n          (s • (1 : Matrix (Fin N) (Fin N) K) - companion w))).transpose\n        kinetic w (adjoint.mulVec p) p -\n          Finset.univ.sum (fun i : Fin N => potential w i * s ^ (d - i.val))\n      c.Monic ∧ c.natDegree = 2 * N + n ∧\n      (match flow with\n        | none => 2 ≤ N\n        | some s => ∃ scale : K, scale ≠ 0 ∧ positive scale ∧ scale ^ 2 = c.eval s) ∧\n      ∃ (radius : ℝ) (w p : K → Fin N → K) (u : K → Fin n → K),\n        0 < radius ∧\n        AnalyticOnNhd K w {x | ‖x‖ < radius} ∧\n        AnalyticOnNhd K p {x | ‖x‖ < radius} ∧\n        AnalyticOnNhd K u {x | ‖x‖ < radius} ∧\n        (∀ s : K, integral s (w 0) (p 0) = 0) ∧\n        (∀ x : K, ‖x‖ < radius →\n          inSystemDomain (u x) ∧ Matrix.det (mMatrix (w x)) ≠ 0 ∧\n          (∃ quotient : Polynomial K, quotient.natDegree ≤ 2 * N - 1 ∧\n            sigma (u x) * monicFromW (w x) ^ 2 - m * quotient = c) ∧\n          ∀ i : Fin N,\n            HasDerivAt (fun y => w y i)\n              (deriv (fun h : K => hamiltonian (w x)\n                (fun j => p x j + if j = i then h else 0)) 0) x ∧\n            HasDerivAt (fun y => p y i)\n              (-(deriv (fun h : K => hamiltonian\n                (fun j => w x j + if j = i then h else 0) (p x)) 0)) x) ∧\n        (∀ (j : Fin (k + 1)) (i : Fin n),\n          iteratedDeriv j.val (fun x => u x i) 0 = jet j i)\n  (∀ n : ℕ, 2 ≤ n → ∀ (a b : ℝ), a ≠ 0 → ∀ (flow : Option ℝ) (k : ℕ),\n    ∃ (center : Fin (k + 1) → Fin n → ℝ) (radius : ℝ), 0 < radius ∧\n      ∀ jet : Fin (k + 1) → Fin n → ℝ, ‖jet - center‖ < radius →\n        realizes ℝ (fun z => 0 < z) n k a b flow jet) ∧\n  (∀ n : ℕ, 2 ≤ n → ∀ (a b : ℂ), a ≠ 0 → ∀ (flow : Option ℂ) (k : ℕ),\n    ∃ condition : MvPolynomial (Fin (k + 1) × Fin n) ℂ, condition ≠ 0 ∧\n      ∀ jet : Fin (k + 1) → Fin n → ℂ,\n        MvPolynomial.eval (fun i => jet i.1 i.2) condition ≠ 0 →\n          realizes ℂ (fun _ => True) n k a b flow jet)\n",
+    "state": "preparing",
+    "target_digest": "e298989c9811eb6d554b19804bdc22fc414b5c472bec355e9e0e0c57a7824299"
+  },
+  "target_id": "proposition"
+}
