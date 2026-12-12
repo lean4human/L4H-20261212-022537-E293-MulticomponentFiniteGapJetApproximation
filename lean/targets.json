@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-022537-E293-MulticomponentFiniteGapJetApproximation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the jet-approximation result of Quaschner and Steneker for one-component BKM systems with a degree-one parameter polynomial extend to multicomponent systems?\n\nFor every number of components $n\\ge 2$, every parameter polynomial $m(\\mu)=a\\mu+b$ with $a\\ne 0$, every flow parameter $\\lambda\\in\\mathbb{K}\\cup\\{\\infty\\}$, and every order $k\\ge 0$, consider the initial spatial jets\n$$j=\\bigl(\\partial_x^\\ell u^i(0,0)\\bigr)_{0\\le \\ell\\le k,\\ 1\\le i\\le n}\\in\\mathbb{K}^{(k+1)n}.$$\nFor $\\mathbb{K}=\\mathbb{R}$, is there a nonempty Euclidean-open set of such jets each realized by a finite-gap solution of the chosen BKM flow? For $\\mathbb{K}=\\mathbb{C}$, is there a Zariski-open dense set with that property? The open set may depend on the system, the flow parameter and the order. The number of gaps and the reduction data may depend on the prescribed jet.",
+          "title": "Finite-gap jet approximation for multicomponent BKM systems with a linear parameter polynomial",
+          "value": "Tests whether local finite-gap reductions supply a full-dimensional family of finite initial data in every multicomponent degree-one BKM flow."
+        },
+        "zh": {
+          "statement": "Quaschner 和 Steneker 对参数多项式为一次的单分量 BKM 系统得到的 jet 逼近结果，能否推广到多分量系统？\n\n对任意分量数 $n\\ge 2$、任意满足 $a\\ne 0$ 的参数多项式 $m(\\mu)=a\\mu+b$、任意流参数 $\\lambda\\in\\mathbb{K}\\cup\\{\\infty\\}$ 和任意阶数 $k\\ge 0$，考虑空间初始 jet\n$$j=\\bigl(\\partial_x^\\ell u^i(0,0)\\bigr)_{0\\le \\ell\\le k,\\ 1\\le i\\le n}\\in\\mathbb{K}^{(k+1)n}.$$\n当 $\\mathbb{K}=\\mathbb{R}$ 时，是否存在一个非空欧氏开集，使其中每个 jet 都能由所选 BKM 流的有限间隙解实现？当 $\\mathbb{K}=\\mathbb{C}$ 时，是否存在一个具有该性质的 Zariski 开稠密集？开集可依赖系统、流参数和阶数。间隙数及约化数据可依赖给定的 jet。",
+          "title": "参数多项式为一次的多分量 BKM 系统的有限间隙 jet 逼近",
+          "value": "检验每个一次参数多项式的多分量 BKM 流是否具有由有限间隙约化实现的满维初始 jet 族。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Alexey V. Bolsinov",
+          "Andrey Yu. Konyaev",
+          "Vladimir S. Matveev"
+        ],
+        "locator": "Section Six, page forty-six, Problem Forty-Two, the question about extending the degree-one result to multicomponent systems.",
+        "path": "README.md",
+        "prior_credit": "Bolsinov, Konyaev and Matveev posed the multicomponent extension and supplied the finite-gap construction with the original reduction paper. The preceding page credits Manuel Quaschner and Wijnand Steneker with finite-jet realization for constant parameter polynomials and with the real open-set and complex Zariski-open results in the one-component degree-one case.",
+        "revision": "a9b393a93f7a9513de29f61819fb5eb00e1a0a62",
+        "sha256": "65fa3c6bd6ac5582e956e9488e4ea3539f50c0b9465230f66454fddeb04afaf8"
+      },
+      "state": "preparing",
+      "target_digest": "e298989c9811eb6d554b19804bdc22fc414b5c472bec355e9e0e0c57a7824299"
+    }
+  }
 }
