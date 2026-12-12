@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The range begins at two components and order zero, and includes a zero constant term and every finite flow parameter.",
+      "clause": "system-and-order",
+      "conclusion": "The final conjunction demands the generic realizability assertion for both the real family and its complex counterpart.",
+      "definitions": "The two Option types encode finite parameter values with some and the flow at infinity with none.",
+      "dependencies": "Section Two dot Two gives the finite and infinite flows of the single-block family and explicitly mentions complex finite parameters.",
+      "hypotheses": "The dimension bound makes the system multicomponent, and the nonzero leading coefficient makes the parameter polynomial of degree exactly one.",
+      "nonvacuity": "Each branch requires an actual open family with a strictly positive radius or a nonzero defining polynomial.",
+      "quantifiers": "For each field the dimension, both linear coefficients, the flow parameter and the finite order precede the existential choice of the good set.",
+      "scope_and_credit": "Bolsinov, Konyaev and Matveev ask this multicomponent extension in Problem Forty Two. This formulation uses the same polynomial and companion-coordinate formulas over each field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order-zero iterated derivative is evaluation of the profile at zero, so its value is part of every jet.",
+      "clause": "initial-spatial-jets",
+      "conclusion": "The iterated spatial derivative of each component at zero equals the corresponding prescribed scalar, in the direction of realizing the prescribed jet.",
+      "definitions": "The first function index is a zero-based derivative order and the second is a zero-based index for the components numbered from one in the statement.",
+      "dependencies": "Problem Forty One describes the comparison at spatial zero and time zero, and Problem Forty Two applies this same finite jet notion.",
+      "hypotheses": "The profile is analytic near zero over the field in question and belongs to the same local reduction as the phase curve.",
+      "nonvacuity": "The two finite indices have exactly the stated product of cardinalities and give genuine affine jet coordinates over either field.",
+      "quantifiers": "For each good jet, every derivative order from zero through the given order and every component must match.",
+      "scope_and_credit": "The source considers spatial data at initial time and the target compares each derivative directly. Time derivatives are outside the stated jet coordinates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A constant nonzero defining polynomial would represent the whole complex jet space, and zero-order jets still give a positive-dimensional affine space.",
+      "clause": "open-loci",
+      "conclusion": "Membership in the chosen ball or nonvanishing locus implies realization by a finite-gap initial profile.",
+      "definitions": "An open ball represents a nonempty Euclidean open set and a principal open locus represents an open dense subset in complex affine space.",
+      "dependencies": "Every nonempty real open set contains a ball. Principal opens are a basis in the Zariski topology and every nonempty open is dense in this irreducible affine space.",
+      "hypotheses": "The ball radius is strictly positive and the complex multivariate polynomial is nonzero as a polynomial.",
+      "nonvacuity": "The center witnesses nonempty membership in the real ball. Over the complex numbers a nonzero polynomial cannot vanish everywhere on affine space.",
+      "quantifiers": "For each fixed system and order the good set is chosen first, and each jet in it may have its own witnesses for the reduction.",
+      "scope_and_credit": "Page forty-five attributes the real open-set and complex Zariski-open dense results to Quaschner and Steneker in the one-component degree-one case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The infinite branch has no finite-parameter inverse condition. Over the complex field the positivity parameter is the always true predicate.",
+      "clause": "pde-domain",
+      "conclusion": "The domain predicate admits the local profile where the matrix inverse and the finite-flow constraint of Equation Nine apply.",
+      "definitions": "The companion characteristic polynomial starts with the monic term and subtracts the component coefficients in descending powers.",
+      "dependencies": "Remark Two dot One specifies the single-block scope, Equation Nine supplies the inverse and the constraint, and page fourteen specifies the first companion signs.",
+      "hypotheses": "For a finite flow the characteristic polynomial must be nonzero at its parameter. The real zero of the linear parameter polynomial also requires a positive characteristic value.",
+      "nonvacuity": "For each finite parameter the characteristic value depends nontrivially on the final companion coordinate, so these domain restrictions permit nonempty open coordinate sets.",
+      "quantifiers": "The domain condition is evaluated at every point of the local spatial profile, with the selected flow parameter held fixed.",
+      "scope_and_credit": "The root positivity follows from the real constraint when its derivative coefficient vanishes. The displayed degree-one flow at infinity has no corresponding square-root condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest allowed dimension for a finite flow is one. A zero time scale is excluded for both fields.",
+      "clause": "reduction-size-and-scale",
+      "conclusion": "The real scale is chosen positive and exists exactly at a positive polynomial value. A complex scale exists exactly at a nonzero polynomial value.",
+      "definitions": "The dimension is one plus a natural number, and the monic polynomial has degree twice that dimension plus the number of components.",
+      "dependencies": "The dimension convention is on page twelve. The finite-flow square root and the infinite-flow spatial shift are in Theorem Two dot Two on page thirteen.",
+      "hypotheses": "The infinite flow uses dimension at least two. Finite flows need a nonzero time scale whose square equals the polynomial value at the parameter.",
+      "nonvacuity": "The dimension constraints admit choices in each branch and the scale condition can be met by polynomial data. Joint solvability with the jet remains the proposition.",
+      "quantifiers": "The reduction dimension and the monic polynomial are existential witnesses inside the predicate that realizes a chosen jet.",
+      "scope_and_credit": "The polynomial and scale come from the reduction theorem of Bolsinov, Konyaev and Matveev and remain dependent on the prescribed jet.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When the dimension is one, the companion basis has only the identity term and the one-by-one contravariant metric is one.",
+      "clause": "companion-potential-and-metric",
+      "conclusion": "The last column of the product with that inverse gives the coefficient list. Its first entry is the potential in the spatial Hamiltonian.",
+      "definitions": "The companion has a negative first column and superdiagonal ones. The metric is the contravariant anti-diagonal matrix of Equation Nineteen.",
+      "dependencies": "Step Four on page sixteen gives the last-column formula. Equations Eighteen and Nineteen on page eighteen specify the companion matrix and the contravariant metric.",
+      "hypotheses": "The inverse of the parameter polynomial evaluated at the companion is used on the phase domain where its determinant is nonzero.",
+      "nonvacuity": "The anti-diagonal ones make the metric nondegenerate. The last standard basis vector and its first successive companion images give a basis for coefficient extraction.",
+      "quantifiers": "For each reduction dimension and phase position the companion matrix, metric and potential coefficients are fixed by the chosen polynomial data.",
+      "scope_and_credit": "This is the spatial Hamiltonian used in the authors' reconstruction algorithm. The Lean indices translate one-based matrix coordinates to zero-based ones.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The adjugate represents the polynomial continuation even at an eigenvalue. At infinity the corresponding integral is determined by the coefficients of that polynomial.",
+      "clause": "zero-level-integrals",
+      "conclusion": "The target equation makes the integral polynomial identically zero at the initial point, exactly the common zero-level condition.",
+      "definitions": "The spectral matrix is the negative adjugate, and its ordinary transpose acts on the cotangent vector before the bilinear kinetic pairing.",
+      "dependencies": "Equations Eleven through Fourteen and Step Four give the sign and transpose. Section Three explicitly distinguishes its oppositely signed operator.",
+      "hypotheses": "The integral uses the same potential coefficients and metric as the Hamiltonian, with descending powers from dimension minus one to zero.",
+      "nonvacuity": "Over either field vanishing at every scalar forces all polynomial coefficients to vanish. The condition imposes the full common zero level.",
+      "quantifiers": "The zero-level condition tests every scalar value of the spectral parameter at the one chosen initial phase point.",
+      "scope_and_credit": "The common zero level belongs to the reduction in Theorem Two dot Two. It is imposed here as part of a finite-gap witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At spatial zero the analytic profile and the differential equations are defined. The time evolution is obtained from the commuting flow locally.",
+      "clause": "spatial-hamilton-equations",
+      "conclusion": "The position derivative is the momentum partial and the momentum derivative is the negative position partial of the same Hamiltonian.",
+      "definitions": "The derivative inside each right-hand side varies one phase coordinate with all other coordinates fixed, producing the canonical coordinate partial derivative.",
+      "dependencies": "Equation Seventeen gives the displayed sign convention, and Step Five first integrates exactly these spatial equations before the time evolution.",
+      "hypotheses": "A positive-radius neighborhood has analytic position, momentum and reconstructed profile and stays in the phase and flow domains.",
+      "nonvacuity": "The positive radius includes the origin and the nonzero determinant ensures the rational Hamiltonian is analytic around the relevant phase points.",
+      "quantifiers": "At every point of the neighborhood and for every phase component, both spatial Hamilton equations hold for the selected phase curve.",
+      "scope_and_credit": "The proof obligation here is the spatial data for the authors' theorem. Its commuting time flow extends these local data as described in the frozen manuscript.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero quotient is admitted. For degree one, invertibility separates the finite root from the roots of the companion polynomial, with the degree bound encoding the conditions at infinity.",
+      "clause": "reconstruction",
+      "conclusion": "The identity determines the reconstructed profile with the first companion signs. The spatial derivatives of that profile supply the required data.",
+      "definitions": "The characteristic polynomial of the profile times the square of the companion characteristic polynomial differs from the fixed polynomial by the parameter polynomial times the quotient.",
+      "dependencies": "Step Three on pages fourteen and fifteen gives this polynomial relation and the first companion coefficient signs. Theorem Two dot Two restricts to the same profile at time zero.",
+      "hypotheses": "The quotient degree is at most twice the reduction dimension minus one and the parameter polynomial evaluated at the phase companion is invertible.",
+      "nonvacuity": "The degree bound together with the finite root condition singles out the monic reconstruction polynomial. The local profile is measured on a neighborhood containing zero.",
+      "quantifiers": "For each spatial point the same fixed reduction polynomial is used, and the quotient may depend on the spatial point.",
+      "scope_and_credit": "This is the reconstruction of Bolsinov, Konyaev and Matveev used to ask about realizable initial derivatives in Problem Forty Two.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2d9d1a35088566499aa7a83332323915eb1db2dccc0e0e45381baa72fea37574",
+  "repository": "lean4human/L4H-20261212-022537-E293-MulticomponentFiniteGapJetApproximation",
+  "reviewer_operation": "site-review-DynoIuH-JMD9NZJ-eKxUk2vCzYUMJ5PXbB1NcwdiIWA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original paper identifies the finite-gap class on page forty-five and on page forty-six explicitly asks for the multicomponent extension of the degree-one result. The frozen clauses account for the independent extension by covering all system choices, every spatial jet order, both genericity conditions, and the local Hamiltonian and reconstruction witnesses. The open-set quantifiers are supported by the stated one-component benchmark and do not require universal realization of individual jets. The finite time rescaling and the infinite-flow shift in the reduction theorem both leave the time-zero spatial profile unchanged.",
+  "source_digest": "65fa3c6bd6ac5582e956e9488e4ea3539f50c0b9465230f66454fddeb04afaf8",
+  "target_id": "proposition"
+}
